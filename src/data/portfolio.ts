@@ -102,6 +102,7 @@ export const projects = [
     proof: 'Live at megafoni.al · Started at VibeHack 2026, Top 10 of 30',
     tags: ['Civic tech', 'AI automation', 'Rapid product delivery'],
     url: 'https://megafoni.al',
+    image: '/portfolio/megafoni.webp',
     tone: 'coral',
   },
   {
@@ -112,6 +113,7 @@ export const projects = [
     proof: 'Prototype launched May 2026',
     tags: ['xAI API', 'Grok', 'Decision support', 'Responsive web'],
     url: 'https://www.sanamy.co/',
+    image: '/portfolio/sanamy.webp',
     tone: 'lavender',
   },
   {
@@ -122,6 +124,7 @@ export const projects = [
     proof: 'Built during a 48-hour Junction Europe sprint',
     tags: ['Python', 'Machine learning', 'Forecasting'],
     url: null,
+    image: undefined,
     tone: 'yellow',
   },
 ] as const;

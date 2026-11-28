@@ -237,6 +237,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--foreground);outline
 .project-sanamy .project-preview{background:linear-gradient(135deg,#faf5ff,#c4b5fd 65%,#8b5cf6)}
 .project-energy .project-preview{background:linear-gradient(135deg,#fffbeb,#fde68a 65%,#d97706)}
 .project-kohela .project-preview{background:linear-gradient(135deg,#fff,#bfdbfe 65%,#3b82f6)}
+:is(.project-megafoni,.project-sanamy,.project-kohela) .project-image-frame{inset:0;width:auto;border:0;border-radius:inherit;transform:none}
+:is(.project-megafoni,.project-sanamy,.project-kohela) .project-art{width:100%;height:100%;object-fit:cover;object-position:top}
 .project-artcoffe .project-preview{background:linear-gradient(135deg,#f7fee7,#bef264 65%,#4d7c0f)}
 .project-nanochat .project-preview{background:linear-gradient(135deg,#eff6ff,#93c5fd 65%,#2563eb)}
 .project-proof{font-size:11px;color:var(--subtle);line-height:18px;margin-bottom:4px}
