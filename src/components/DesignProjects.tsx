@@ -7,7 +7,7 @@ interface DesignProject {
   description: string;
   imageUrl: string;
   category: string;
-  dribbbleUrl?: string;
+  dribbbleUrl: string;
   featured?: boolean;
 }
 
@@ -15,12 +15,11 @@ const DesignProjects = () => {
   const [projects] = useState<DesignProject[]>([
     {
       id: '1',
-      title: 'Ana Brewing',
+      title: 'Anna.B',
       description: 'Website Design',
       imageUrl: 'https://cdn.dribbble.com/userupload/37435982/file/original-e074e01f7560ce82a45251c53d8c4958.png?resize=1200x675&vertical=center',
       category: 'UI',
-      dribbbleUrl: 'https://dribbble.com/shots/25704855-Ana-Brewing-Web-Design',
-      featured: true
+      dribbbleUrl: 'https://dribbble.com/shots/25704855-Ana-Brewing-Web-Design'
     },
     {
       id: '2',
@@ -59,7 +58,9 @@ const DesignProjects = () => {
       title: 'Solara',
       description: 'Retreat Website Design',
       imageUrl: '/portfolio/solara.png',
-      category: 'Web Design'
+      category: 'Web Design',
+      dribbbleUrl: 'https://dribbble.com/shots/27928380-Solara-Trip-Planner',
+      featured: true
     }
   ]);
 
@@ -72,7 +73,7 @@ const DesignProjects = () => {
       {featuredProject && (
         <FadeIn>
           <a
-            href={featuredProject.dribbbleUrl ?? featuredProject.imageUrl}
+            href={featuredProject.dribbbleUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative block overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800 aspect-video cursor-pointer transition-transform hover:scale-[1.01]"
@@ -80,7 +81,7 @@ const DesignProjects = () => {
             <img 
               src={featuredProject.imageUrl} 
               alt={featuredProject.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
             <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300 flex items-center justify-center">
               <div className="text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6">
@@ -98,7 +99,7 @@ const DesignProjects = () => {
         {otherProjects.map((project) => (
           <FadeIn key={project.id}>
             <a
-              href={project.dribbbleUrl ?? project.imageUrl}
+              href={project.dribbbleUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative block overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800 aspect-video cursor-pointer transition-transform hover:scale-[1.02]"
@@ -106,7 +107,7 @@ const DesignProjects = () => {
               <img 
                 src={project.imageUrl} 
                 alt={project.title}
-                className={`w-full h-full ${project.dribbbleUrl ? 'object-cover' : 'object-contain'}`}
+                className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-80 transition-all duration-300 flex items-center justify-center p-2">
                 <div className="text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-full">
