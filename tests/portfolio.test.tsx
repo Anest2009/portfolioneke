@@ -20,6 +20,8 @@ test('all portfolio routes render complete, accessible content with local assets
 
   assert.equal((home.match(/class="reference-project /g) || []).length, 4);
   assert.equal((projects.match(/class="reference-project /g) || []).length, referenceProjects.length);
+  assert.match(projects, /<h2>Free Time Design Work<\/h2>/);
+  assert.match(projects, /href="\/portfolio\/solara\.png"/);
   assert.equal((experience.match(/class="contribution"/g) || []).length, experiences.length);
   for (const item of experiences) assert.ok(experience.includes(item.company.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
   for (const item of certifications) assert.ok(experience.includes(item.issuer));
@@ -40,6 +42,10 @@ test('all portfolio routes render complete, accessible content with local assets
       else assert.ok(src.startsWith('https://cdn.dribbble.com/'));
     }
     for (const [, href] of html.matchAll(/href="(\/[^"#]*)"/g)) {
+      if (href.startsWith('/portfolio/')) {
+        assert.ok(existsSync(`public${href}`), `Missing portfolio asset: ${href}`);
+        continue;
+      }
       assert.ok(['/', '/projects', '/experience', '/contact'].includes(href) || href.startsWith('/reference/'), `Broken route: ${href}`);
     }
   }
