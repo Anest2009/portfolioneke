@@ -22,13 +22,14 @@ export const referenceProjects: PortfolioProject[] = [
     proof: project.proof,
     tags: project.tags,
     url: project.url,
+    image: project.image,
     status: index === 0 ? 'Live' : 'Prototype',
   })),
   {
     id: 'kohela', title: 'Kohela', subtitle: 'Freelance Full-Stack Developer',
     description: experiences.find(item => item.company === 'Kohela')!.summary,
     proof: 'Built end-to-end · PostgreSQL & Supabase', tags: ['React', 'PostgreSQL', 'Supabase'],
-    url: 'https://kohela.com', status: 'Client work',
+    url: 'https://kohela.com', image: '/portfolio/kohela.webp', status: 'Client work',
   },
   {
     id: 'artcoffe', title: 'ArtCoffe', subtitle: 'Multi-role order tracking system',
