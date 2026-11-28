@@ -7,12 +7,11 @@ interface DesignProject {
   description: string;
   imageUrl: string;
   category: string;
-  dribbbleUrl: string;
+  dribbbleUrl?: string;
   featured?: boolean;
 }
 
 const DesignProjects = () => {
-  // Design explorations from the original portfolio.
   const [projects] = useState<DesignProject[]>([
     {
       id: '1',
@@ -54,24 +53,29 @@ const DesignProjects = () => {
       imageUrl: 'https://cdn.dribbble.com/userupload/40776943/file/original-796d8f2f81270bedc12c623f3d41436a.png?resize=1200x675&vertical=center',
       category: 'Web Design',
       dribbbleUrl: 'https://dribbble.com/shots/25733675-Season-Red-BANZANIA'
+    },
+    {
+      id: '6',
+      title: 'Solara',
+      description: 'Retreat Website Design',
+      imageUrl: '/portfolio/solara.png',
+      category: 'Web Design'
     }
   ]);
 
   const featuredProject = projects.find(p => p.featured);
   const otherProjects = projects.filter(p => !p.featured);
 
-  const handleProjectClick = (url: string) => {
-    window.open(url, '_blank');
-  };
-
   return (
     <div className="w-full space-y-6">
       {/* Featured Project */}
       {featuredProject && (
         <FadeIn>
-          <div 
-            onClick={() => handleProjectClick(featuredProject.dribbbleUrl)}
-            className="group relative overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800 aspect-video cursor-pointer transition-transform hover:scale-[1.01]"
+          <a
+            href={featuredProject.dribbbleUrl ?? featuredProject.imageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800 aspect-video cursor-pointer transition-transform hover:scale-[1.01]"
           >
             <img 
               src={featuredProject.imageUrl} 
@@ -85,7 +89,7 @@ const DesignProjects = () => {
                 <span className="inline-block px-3 py-1.5 bg-white/20 rounded-full text-sm">{featuredProject.category}</span>
               </div>
             </div>
-          </div>
+          </a>
         </FadeIn>
       )}
 
@@ -93,14 +97,16 @@ const DesignProjects = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {otherProjects.map((project) => (
           <FadeIn key={project.id}>
-            <div 
-              onClick={() => handleProjectClick(project.dribbbleUrl)}
-              className="group relative overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800 aspect-video cursor-pointer transition-transform hover:scale-[1.02]"
+            <a
+              href={project.dribbbleUrl ?? project.imageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative block overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800 aspect-video cursor-pointer transition-transform hover:scale-[1.02]"
             >
               <img 
                 src={project.imageUrl} 
                 alt={project.title}
-                className="w-full h-full object-cover"
+                className={`w-full h-full ${project.dribbbleUrl ? 'object-cover' : 'object-contain'}`}
               />
               <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-80 transition-all duration-300 flex items-center justify-center p-2">
                 <div className="text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-full">
@@ -109,7 +115,7 @@ const DesignProjects = () => {
                   <span className="inline-block text-[10px] px-2 py-0.5 bg-white/20 rounded-full">{project.category}</span>
                 </div>
               </div>
-            </div>
+            </a>
           </FadeIn>
         ))}
       </div>
