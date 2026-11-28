@@ -5,5 +5,8 @@
     { "source": "/gear/:insightId", "destination": "/projects", "permanent": true },
     { "source": "/project/:projectId", "destination": "/projects", "permanent": true }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "headers": [
+    { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
+  ],
+  "rewrites": [{ "source": "/:path+", "destination": "/spa.html" }]
 }

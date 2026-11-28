@@ -1,0 +1,19 @@
+# Anest Petollari
+
+> I'm Anest, a product engineer from Tirana.
+
+- [Homepage](https://anestpetollari.vercel.app/)
+
+## Work
+
+- [Bliss Therapy and Earth’s Own Heart](https://anestpetollari.vercel.app/experience): Product engineering and partnerships at Bliss Therapy, including therapist discovery and AI-powered experiences. Technical Lead at Earth’s Own Heart, leading web development, technical infrastructure, and internal systems.
+- [Megafoni Tirana](https://megafoni.al)
+- [SANAMY](https://www.sanamy.co/)
+- [Kohela](https://kohela.com): Freelance full-stack development.
+- [Projects](https://anestpetollari.vercel.app/projects)
+
+## Contact
+
+- [Email](mailto:anestpetollari44@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/anest-petollari-31158b338/)
+- [Book a call](https://calendar.app.google/kMgMeeiYA9ZdVd4f9)
