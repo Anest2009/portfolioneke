@@ -93,41 +93,43 @@ export const experiences: Experience[] = [
   },
 ];
 
-export const projects = [
-  {
-    title: 'Megafoni Tirana',
-    role: 'Co-founder & Engineer',
-    period: 'Jun 2026',
-    description: 'A live civic-reporting platform where citizens submit public issues with photos and locations. Reports are reviewed, routed to the responsible institution, and tracked in a public case file.',
-    proof: 'Live at megafoni.al · Started at VibeHack 2026, Top 10 of 30',
-    tags: ['Civic tech', 'AI automation', 'Rapid product delivery'],
-    url: 'https://megafoni.al',
-    image: '/portfolio/megafoni.webp',
-    tone: 'coral',
-  },
-  {
-    title: 'SANAMY',
-    role: 'Sole Developer',
-    period: 'May 2026',
-    description: 'An AI-assisted decision-support product that compares trade-offs and turns complicated choices into practical next steps.',
-    proof: 'Prototype launched May 2026',
-    tags: ['xAI API', 'Grok', 'Decision support', 'Responsive web'],
-    url: 'https://www.sanamy.co/',
-    image: '/portfolio/sanamy.webp',
-    tone: 'lavender',
-  },
-  {
-    title: 'Energy Demand Forecasting',
-    role: 'Engineer',
-    period: 'Nov 2025',
-    description: 'A Python prototype combining energy-demand forecasts with purchasing-strategy recommendations.',
-    proof: 'Built during a 48-hour Junction Europe sprint',
-    tags: ['Python', 'Machine learning', 'Forecasting'],
-    url: null,
-    image: undefined,
-    tone: 'yellow',
-  },
-] as const;
+export const megafoni = {
+  title: 'Megafoni Tirana',
+  role: 'Co-founder & Engineer',
+  period: 'Jun 2026',
+  description: 'A live civic-reporting platform where citizens submit public issues with photos and locations. Reports are reviewed, routed to the responsible institution, and tracked in a public case file.',
+  proof: 'Live at megafoni.al · Started at VibeHack 2026, Top 10 of 30',
+  tags: ['Civic tech', 'AI automation', 'Rapid product delivery'],
+  url: 'https://megafoni.al',
+  image: '/portfolio/megafoni.webp',
+  tone: 'coral',
+} as const;
+
+export const sanamy = {
+  title: 'SANAMY',
+  role: 'Sole Developer',
+  period: 'May 2026',
+  description: 'An AI-assisted decision-support product that compares trade-offs and turns complicated choices into practical next steps.',
+  proof: 'Prototype launched May 2026',
+  tags: ['xAI API', 'Grok', 'Decision support', 'Responsive web'],
+  url: 'https://www.sanamy.co/',
+  image: '/portfolio/sanamy.webp',
+  tone: 'lavender',
+} as const;
+
+export const energy = {
+  title: 'Energy Demand Forecasting',
+  role: 'Engineer',
+  period: 'Nov 2025',
+  description: 'A Python prototype combining energy-demand forecasts with purchasing-strategy recommendations.',
+  proof: 'Built during a 48-hour Junction Europe sprint',
+  tags: ['Python', 'Machine learning', 'Forecasting'],
+  url: null,
+  image: undefined,
+  tone: 'yellow',
+} as const;
+
+export const projects = [megafoni, sanamy, energy] as const;
 
 export const certifications = [
   { name: 'Peer Counselor Against Human Trafficking', issuer: 'UNICEF', date: 'Aug 2026' },
