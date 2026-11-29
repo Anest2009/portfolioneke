@@ -10,7 +10,7 @@ export default function ReferenceProjectCard({ project }: { project: PortfolioPr
     {project.url ? <a className="project-preview" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title}`}>{preview}</a> : <div className="project-preview">{preview}</div>}
     <div className="project-title-row"><div><h3>{project.title}</h3><p className="project-subtitle">{project.subtitle}</p></div><span className="live">{project.status === 'Live' && <i />}{project.status}</span></div>
     <p className="project-description">{project.description}</p>
-    <p className="project-proof">{project.proof}</p>
+    {project.proof && <p className="project-proof">{project.proof}</p>}
     <div className="project-bottom"><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="project-links">{project.url && <a href={project.url} target="_blank" rel="noreferrer" aria-label={`${project.title} website`}><Globe size={20} /></a>}{project.github && <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} source code`}><Github size={20} /></a>}</div></div>
   </article>;
 }
