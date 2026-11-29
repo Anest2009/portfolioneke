@@ -5,7 +5,7 @@ export type PortfolioProject = {
   title: string;
   subtitle: string;
   description: string;
-  proof: string;
+  proof?: string;
   tags: readonly string[];
   url: string | null;
   github?: string;
@@ -42,6 +42,30 @@ export const referenceProjects: PortfolioProject[] = [
     description: 'An end-to-end encrypted chat application exploring secure messaging with React, Node.js, Socket.IO, and Libsodium.',
     proof: 'In development', tags: ['React', 'Node.js', 'Socket.IO', 'Libsodium'],
     url: null, image: '/portfolio/nanochat.png', status: 'In development',
+  },
+  {
+    id: 'american-capital', title: 'American Capital', subtitle: 'Private equity firm',
+    description: 'Explore the firm’s investment approach, portfolio companies, and partnerships in Albania.',
+    tags: ['Finance', 'Investment'], url: 'https://www.americancapital.al/',
+    image: '/portfolio/american-capital.webp', status: 'Live',
+  },
+  {
+    id: 'gjiroclassica', title: 'Gjiroclassica', subtitle: 'Classical music festival',
+    description: 'Discover the festival in Gjirokastra, browse concert photos, and explore the international Tempo competition.',
+    tags: ['Music', 'Festival'], url: 'https://www.gjiroclassica.com/',
+    image: '/portfolio/gjiroclassica.webp', status: 'Live',
+  },
+  {
+    id: 'spira', title: 'Spira AI', subtitle: 'Social media automation',
+    description: 'An AI assistant for creating content and publishing it across social channels.',
+    tags: ['AI', 'Social media'], url: 'https://spira.ai/',
+    image: '/portfolio/spira.webp', status: 'Live',
+  },
+  {
+    id: 'tendered', title: 'Tendered', subtitle: 'Freight tendering software',
+    description: 'Logistics teams can review tender requirements, price each route, and return a quote in the original spreadsheet.',
+    tags: ['Logistics', 'Procurement'], url: 'https://tendered.today/',
+    image: '/portfolio/tendered.webp', status: 'Live',
   },
 ];
 
