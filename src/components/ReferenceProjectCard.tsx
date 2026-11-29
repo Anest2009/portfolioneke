@@ -4,7 +4,7 @@ import { PortfolioProject } from '../data/reference';
 
 export default function ReferenceProjectCard({ project }: { project: PortfolioProject }) {
   const preview = project.image
-    ? <div className="project-image-frame"><img className="project-art" src={project.image} alt={`${project.title} preview`} loading="lazy" width="360" height="400" /></div>
+    ? <img className="project-art" src={project.image} alt={`${project.title} preview`} loading="lazy" />
     : <div className="project-lettering"><span>{project.subtitle}</span><strong>{project.title}</strong><small>{project.tags.slice(0, 2).join(' / ')}</small></div>;
   return <article className={`reference-project project-${project.id}`}>
     {project.url ? <a className="project-preview" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title}`}>{preview}</a> : <div className="project-preview">{preview}</div>}
