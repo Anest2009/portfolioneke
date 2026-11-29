@@ -18,8 +18,11 @@ test('all portfolio routes render complete, accessible content with local assets
   const experience = render('/experience');
   const contact = render('/contact');
 
-  assert.equal((home.match(/class="reference-project /g) || []).length, referenceProjects.length);
-  assert.equal((projects.match(/class="reference-project /g) || []).length, referenceProjects.length);
+  const projectOrder = ['sanamy', 'kohela', 'tendered', 'spira', 'american-capital', 'gjiroclassica', 'artcoffe', 'energy', 'nanochat', 'megafoni'];
+  for (const page of [home, projects]) {
+    const cards = [...page.matchAll(/class="reference-project project-([^"]+)"/g)];
+    assert.deepEqual(cards.map(card => card[1]), projectOrder);
+  }
   assert.match(projects, /<h2>Free Time Design Work<\/h2>/);
   assert.match(projects, /href="https:\/\/dribbble\.com\/shots\/27928380-Solara-Trip-Planner"[^>]*><img src="\/portfolio\/solara\.png" alt="Solara" class="w-full h-full object-cover object-top"\/>/);
   assert.ok(projects.indexOf('alt="Solara"') < projects.indexOf('alt="Anna.B"'));

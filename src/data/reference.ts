@@ -1,4 +1,4 @@
-import { projects, experiences } from './portfolio';
+import { megafoni, sanamy, energy, experiences } from './portfolio';
 
 export type PortfolioProject = {
   id: string;
@@ -14,17 +14,7 @@ export type PortfolioProject = {
 };
 
 export const referenceProjects: PortfolioProject[] = [
-  ...projects.map((project, index) => ({
-    id: ['megafoni', 'sanamy', 'energy'][index],
-    title: project.title,
-    subtitle: project.role,
-    description: project.description,
-    proof: project.proof,
-    tags: project.tags,
-    url: project.url,
-    image: project.image,
-    status: index === 0 ? 'Live' : 'Prototype',
-  })),
+  { ...sanamy, id: 'sanamy', subtitle: sanamy.role, status: 'Prototype' },
   {
     id: 'kohela', title: 'Kohela', subtitle: 'Freelance Full-Stack Developer',
     description: experiences.find(item => item.company === 'Kohela')!.summary,
@@ -32,16 +22,16 @@ export const referenceProjects: PortfolioProject[] = [
     url: 'https://kohela.com', image: '/portfolio/kohela.webp', status: 'Client work',
   },
   {
-    id: 'artcoffe', title: 'ArtCoffe', subtitle: 'Multi-role order tracking system',
-    description: 'Order tracking system with separate dashboards for admins, staff, and clients. Real-time order management and role-based access control for restaurant operations.',
-    proof: 'Admin, staff, and customer dashboards', tags: ['React', 'Node.js', 'PostgreSQL'],
-    url: null, github: 'https://github.com/Anest2009/artcoffejunction', image: '/portfolio/artcoffe.png', status: 'Project',
+    id: 'tendered', title: 'Tendered', subtitle: 'Freight tendering software',
+    description: 'Logistics teams can review tender requirements, price each route, and return a quote in the original spreadsheet.',
+    tags: ['Logistics', 'Procurement'], url: 'https://tendered.today/',
+    image: '/portfolio/tendered.webp', status: 'Live',
   },
   {
-    id: 'nanochat', title: 'Nano Chat', subtitle: 'Private E2EE chat app',
-    description: 'An end-to-end encrypted chat application exploring secure messaging with React, Node.js, Socket.IO, and Libsodium.',
-    proof: 'In development', tags: ['React', 'Node.js', 'Socket.IO', 'Libsodium'],
-    url: null, image: '/portfolio/nanochat.png', status: 'In development',
+    id: 'spira', title: 'Spira AI', subtitle: 'Social media automation',
+    description: 'An AI assistant for creating content and publishing it across social channels.',
+    tags: ['AI', 'Social media'], url: 'https://spira.ai/',
+    image: '/portfolio/spira.webp', status: 'Live',
   },
   {
     id: 'american-capital', title: 'American Capital', subtitle: 'Private equity firm',
@@ -56,17 +46,19 @@ export const referenceProjects: PortfolioProject[] = [
     image: '/portfolio/gjiroclassica.webp', status: 'Live',
   },
   {
-    id: 'spira', title: 'Spira AI', subtitle: 'Social media automation',
-    description: 'An AI assistant for creating content and publishing it across social channels.',
-    tags: ['AI', 'Social media'], url: 'https://spira.ai/',
-    image: '/portfolio/spira.webp', status: 'Live',
+    id: 'artcoffe', title: 'ArtCoffe', subtitle: 'Multi-role order tracking system',
+    description: 'Order tracking system with separate dashboards for admins, staff, and clients. Real-time order management and role-based access control for restaurant operations.',
+    proof: 'Admin, staff, and customer dashboards', tags: ['React', 'Node.js', 'PostgreSQL'],
+    url: null, github: 'https://github.com/Anest2009/artcoffejunction', image: '/portfolio/artcoffe.png', status: 'Project',
   },
+  { ...energy, id: 'energy', subtitle: energy.role, status: 'Prototype' },
   {
-    id: 'tendered', title: 'Tendered', subtitle: 'Freight tendering software',
-    description: 'Logistics teams can review tender requirements, price each route, and return a quote in the original spreadsheet.',
-    tags: ['Logistics', 'Procurement'], url: 'https://tendered.today/',
-    image: '/portfolio/tendered.webp', status: 'Live',
+    id: 'nanochat', title: 'Nano Chat', subtitle: 'Private E2EE chat app',
+    description: 'An end-to-end encrypted chat application exploring secure messaging with React, Node.js, Socket.IO, and Libsodium.',
+    proof: 'In development', tags: ['React', 'Node.js', 'Socket.IO', 'Libsodium'],
+    url: null, image: '/portfolio/nanochat.png', status: 'In development',
   },
+  { ...megafoni, id: 'megafoni', subtitle: megafoni.role, status: 'Live' },
 ];
 
 export const technologies = [
