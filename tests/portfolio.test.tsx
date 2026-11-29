@@ -18,7 +18,7 @@ test('all portfolio routes render complete, accessible content with local assets
   const experience = render('/experience');
   const contact = render('/contact');
 
-  assert.equal((home.match(/class="reference-project /g) || []).length, 4);
+  assert.equal((home.match(/class="reference-project /g) || []).length, referenceProjects.length);
   assert.equal((projects.match(/class="reference-project /g) || []).length, referenceProjects.length);
   assert.match(projects, /<h2>Free Time Design Work<\/h2>/);
   assert.match(projects, /href="https:\/\/dribbble\.com\/shots\/27928380-Solara-Trip-Planner"[^>]*><img src="\/portfolio\/solara\.png" alt="Solara" class="w-full h-full object-cover object-top"\/>/);
