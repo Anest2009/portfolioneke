@@ -5,7 +5,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{font-family:Inter,Arial,sans-serif;color-scheme:light;--background:#fff;--foreground:#000;--muted:#737373;--subtle:#a3a3a3;--border:#e5e5e5;--panel:rgba(0,0,0,.02);--card:#fafafa;--activity-0:#ebebeb;--activity-1:#b8b8b8;--activity-2:#858585;--activity-3:#525252;--activity-4:#171717}
+:root{font-family:Inter,Arial,sans-serif;color-scheme:light;--background:#fff;--foreground:#143e81;--muted:#355980;--subtle:#4c6789;--border:#cbdff5;--panel:#edf5ff;--card:#f7fbff;--activity-0:#edf5ff;--activity-1:#bbdaff;--activity-2:#82b6f5;--activity-3:#4586da;--activity-4:#215cad}
 :root.dark{color-scheme:dark;--background:#0f0e0e;--foreground:#fff;--muted:#a3a3a3;--subtle:#737373;--border:#272727;--panel:rgba(255,255,255,.02);--card:#111;--activity-0:#1a1a1a;--activity-1:#525252;--activity-2:#8c8c8c;--activity-3:#a7a7a7;--activity-4:#ebebeb}
 *{box-sizing:border-box}
 html{background:var(--background);scroll-padding-top:64px}
@@ -49,6 +49,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--foreground);outline
 .banner img{width:100%;height:100%;object-fit:cover;border-radius:2px}
 .profile-section{height:184px;padding:24px 16px 40px;display:flex;align-items:center;gap:28px;position:relative}
 .profile-picture{width:120px;height:120px;flex-shrink:0;padding:4px;background:var(--border);border-radius:13px;box-shadow:0 1px 2px #0002}
+:root:not(.dark) .profile-picture{background:white;box-shadow:0 0 0 1px var(--border)}
+/* Follow the avatar silhouette so the light surface shows through the JPEG backdrop. */
+:root:not(.dark) .profile-picture img{clip-path:polygon(12.7% 100%,13.6% 94%,16% 90%,21% 86%,32% 81%,36.8% 77%,35.8% 74%,31% 69.5%,27% 63%,25% 56%,23% 55%,21% 52%,20% 47%,19.6% 40%,19% 37%,24% 35%,24.2% 24%,25% 15%,28.7% 9.5%,28.3% 7%,32.5% 6%,33% 4%,40% 3%,46% 1.2%,55% 1.6%,62% 3.5%,68.5% 8%,73% 14%,76% 22%,77% 29%,76% 39.9%,79% 40.3%,81% 42.5%,81% 47%,79% 53%,76.5% 56.5%,72% 58%,69% 64%,64% 70%,63.5% 74%,66% 76%,68% 80%,80% 85%,85% 88.5%,89% 94%,91% 100%)}
 .profile-picture img{width:112px;height:112px;object-fit:cover;border-radius:9px}
 .profile-copy{min-width:0}
 .profile-copy h1{font-size:36px;line-height:36px;letter-spacing:0;white-space:nowrap}
@@ -249,3 +252,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--foreground);outline
 .certificate-row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--border);padding:16px 0}.certificate-row h3{font-size:14px;line-height:22px}.certificate-row p,.certificate-row>span{font-size:12px;color:var(--muted)}.certificate-row>span{flex-shrink:0}
 .design-work{padding:0 24px 40px}.design-work h2{margin-bottom:24px}
 @media(max-width:767px){.profile-copy h1{font-size:23px}.rotating-role{font-size:10px;letter-spacing:.3px}.profile-section{gap:12px}.certificate-row{flex-direction:column;gap:4px}.work-summary{padding-left:0}.stack-filters{display:flex;flex-wrap:wrap}.tech-section .section-heading{height:auto;min-height:50px;align-items:flex-start;flex-direction:column;padding-block:8px}.tech-list{min-height:0}.profile-copy{flex:1}.social-name{display:none}}
+
+:root:not(.dark) .home-page section:not(.profile-section)::before,
+:root:not(.dark) .breadcrumb::after{background:transparent}

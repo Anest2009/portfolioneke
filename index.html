@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="DvQL35HdgX7QEZ2Wd8Luu981-q4ZsH1OQoWT88bCqkU" />
-    <meta name="theme-color" content="#0f0e0e" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme-v2') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').content = '#0f0e0e';
+        }
+      } catch {}
+    </script>
     <title>Anest Petollari — Portfolio</title>
     <meta name="description" content="Anest Petollari — Product Engineer at Bliss Therapy and Technical Lead at Earth’s Own Heart. Explore products, client work, and experience." />
     <meta property="og:title" content="Anest Petollari — Portfolio" />

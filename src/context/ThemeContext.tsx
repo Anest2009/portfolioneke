@@ -17,13 +17,13 @@ const themeStorageKey = 'portfolio-theme-v2';
 
 const getInitialDarkMode = () => {
   if (typeof window === 'undefined') {
-    return true;
+    return false;
   }
 
   try {
-    return window.localStorage.getItem(themeStorageKey) !== 'light';
+    return window.localStorage.getItem(themeStorageKey) === 'dark';
   } catch {
-    return true;
+    return false;
   }
 };
 
