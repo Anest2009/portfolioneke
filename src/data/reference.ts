@@ -10,7 +10,7 @@ export type PortfolioProject = {
   url: string | null;
   github?: string;
   image?: string;
-  status: string;
+  status?: string;
 };
 
 export const referenceProjects: PortfolioProject[] = [
@@ -38,6 +38,16 @@ export const referenceProjects: PortfolioProject[] = [
     description: 'Explore the firm’s investment approach, portfolio companies, and partnerships in Albania.',
     tags: ['Finance', 'Investment'], url: 'https://www.americancapital.al/',
     image: '/portfolio/american-capital.webp', status: 'Live',
+  },
+  {
+    id: 'vorssaint',
+    title: 'Vorssaint',
+    subtitle: 'Swift Developer · Open-source contributor',
+    description: 'Want to dim just the left screen? When two monitors share a model name, even that takes guesswork. I built custom display names for Vorssaint so you can label them “Left” and “Right” and pick the right screen in Settings, the menu bar, or the Dynamic Island brightness picker.',
+    tags: ['Swift', 'SwiftUI', 'macOS'],
+    url: null,
+    image: '/portfolio/vorssaint.svg',
+    github: 'https://github.com/vorssaint/vorssaint-utils',
   },
   {
     id: 'gjiroclassica', title: 'Gjiroclassica', subtitle: 'Classical music festival',
