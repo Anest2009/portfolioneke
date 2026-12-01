@@ -40,7 +40,7 @@ test('all portfolio routes render complete, accessible content with local assets
     assert.match(html, /Anest/);
     assert.doesNotMatch(html, /Samiran|Sam721166|samirande_|sam\.de\.721166|timmo\.co|Excalidraw|Guillermo|7506/);
     assert.match(html, /aria-label="Main navigation"/);
-    assert.match(html, /Switch to light mode/);
+    assert.match(html, /Switch to dark mode/);
     assert.doesNotMatch(html, /href="\/(?:blogs|books|favourites)"/);
     for (const [, src] of html.matchAll(/src="([^"]+)"/g)) {
       if (src.startsWith('/')) assert.ok(existsSync(`public${src}`), `Missing image: ${src}`);
