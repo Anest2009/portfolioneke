@@ -18,7 +18,7 @@ test('all portfolio routes render complete, accessible content with local assets
   const experience = render('/experience');
   const contact = render('/contact');
 
-  const projectOrder = ['sanamy', 'kohela', 'tendered', 'spira', 'american-capital', 'gjiroclassica', 'artcoffe', 'energy', 'nanochat', 'megafoni'];
+  const projectOrder = ['sanamy', 'kohela', 'tendered', 'spira', 'american-capital', 'vorssaint', 'gjiroclassica', 'artcoffe', 'energy', 'nanochat', 'megafoni'];
   for (const page of [home, projects]) {
     const cards = [...page.matchAll(/class="reference-project project-([^"]+)"/g)];
     assert.deepEqual(cards.map(card => card[1]), projectOrder);

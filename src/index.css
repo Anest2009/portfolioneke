@@ -234,6 +234,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--foreground);outline
 .project-sanamy .project-preview{background:linear-gradient(135deg,#faf5ff,#c4b5fd 65%,#8b5cf6)}
 .project-energy .project-preview{background:linear-gradient(135deg,#fffbeb,#fde68a 65%,#d97706)}
 .project-kohela .project-preview{background:linear-gradient(135deg,#fff,#bfdbfe 65%,#3b82f6)}
+.project-vorssaint .project-preview{background:#f7f8fa}
+.project-vorssaint .project-art{object-fit:contain;object-position:center;padding:32px 15%}
 .project-artcoffe .project-preview{background:#b1b1ad}
 .project-nanochat .project-preview{background:#151515}
 :is(.project-artcoffe,.project-nanochat) .project-art{object-fit:contain;object-position:center}
