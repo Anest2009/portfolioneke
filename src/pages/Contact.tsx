@@ -26,6 +26,9 @@ export default function Contact() {
     try {
       const response = await fetch(form.action, {
         method: 'POST',
+        // FormSubmit activates each page separately. Send only the fixed path, without query parameters.
+        referrer: new URL('/contact', window.location.origin).href,
+        referrerPolicy: 'no-referrer-when-downgrade',
         headers: { Accept: 'application/json' },
         body: data,
         signal: AbortSignal.timeout(90000),
