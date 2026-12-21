@@ -31,8 +31,8 @@ test('all portfolio routes render complete, accessible content with local assets
   for (const item of experiences) assert.ok(experience.includes(item.company.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
   for (const item of certifications) assert.ok(experience.includes(item.issuer));
   assert.equal((home.match(/class="tech-chip"/g) || []).length, technologies.length);
-  assert.ok(contact.includes('action="/api/contact"'));
-  assert.ok(!contact.includes('Awaiting confirmation'));
+  assert.ok(contact.includes('action="https://formsubmit.co/ajax/anestpetollari44@gmail.com"'));
+  assert.ok(contact.includes('name="_template" value="table"'));
   assert.match(contact, /type="email" name="email"/);
   assert.equal((contact.match(/required=""/g) || []).length, 3);
   assert.match(render('/missing'), /Page not found/);

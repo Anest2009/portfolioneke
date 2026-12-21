@@ -1,10 +1,4 @@
 {
-  "functions": {
-    "api/forward.js": {
-      "maxDuration": 120,
-      "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "portfolio-inquiries" }]
-    }
-  },
   "redirects": [
     { "source": "/about", "destination": "/experience", "permanent": true },
     { "source": "/gear", "destination": "/projects", "permanent": true },
@@ -14,5 +8,5 @@
   "headers": [
     { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
   ],
-  "rewrites": [{ "source": "/((?!api/).+)", "destination": "/spa.html" }]
+  "rewrites": [{ "source": "/:path+", "destination": "/spa.html" }]
 }
