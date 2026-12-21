@@ -5,8 +5,8 @@ import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function Contact() {
   usePageTitle('Contact');
-  const [status, setStatus] = useState<'idle' | 'invalid' | 'sending' | 'waiting' | 'sent' | 'error'>('idle');
-  const sending = status === 'sending' || status === 'waiting';
+  const [status, setStatus] = useState<'idle' | 'invalid' | 'sending' | 'sent' | 'error'>('idle');
+  const sending = status === 'sending';
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,7 +23,6 @@ export default function Contact() {
 
     data.set('_subject', `[Portfolio] New inquiry from ${name}`);
     setStatus('sending');
-    const delay = window.setTimeout(() => setStatus('waiting'), 3000);
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -32,6 +31,7 @@ export default function Contact() {
         referrerPolicy: 'no-referrer-when-downgrade',
         headers: { Accept: 'application/json' },
         body: data,
+        keepalive: true,
         signal: AbortSignal.timeout(90000),
       });
       const result = await response.json();
@@ -40,8 +40,6 @@ export default function Contact() {
       setStatus('sent');
     } catch {
       setStatus('error');
-    } finally {
-      window.clearTimeout(delay);
     }
   }
 
@@ -62,10 +60,9 @@ export default function Contact() {
         <label>Message<textarea name="message" placeholder="Tell me about your project..." required maxLength={4000} rows={4} readOnly={sending} /></label>
         <button className="pill-button" type="submit" disabled={sending || status === 'sent'}>
           {status === 'sent' ? <>Message sent <Check size={18} /></>
-            : status === 'waiting' ? 'Awaiting confirmation…'
-            : sending ? 'Sending…' : <>Send Message <ArrowRight size={18} /></>}
+            : sending ? 'Submitted for sending' : <>Send Message <ArrowRight size={18} /></>}
         </button>
-        {status === 'waiting' && <p role="status" className="form-status">This can take a minute. Please keep this page open. You only need to send once.</p>}
+        {sending && <p role="status" className="form-status">Thanks! Your message is on its way.</p>}
         {status === 'invalid' && <p role="alert" className="form-status">Please enter your name and a message.</p>}
         {status === 'sent' && <p role="status" className="form-status">Thank you! Your message was sent successfully.</p>}
         {status === 'error' && <p role="alert" className="form-status">Delivery is unconfirmed. Your message may have gone through. If needed, email <a href="mailto:anestpetollari44@gmail.com">anestpetollari44@gmail.com</a>.</p>}
