@@ -7,11 +7,9 @@ export default queue.handleNodeCallback(async ({ name, email, message }) => {
     method: 'POST',
     headers: {
       Accept: 'application/json',
-      'Content-Type': 'application/json',
-      Origin: 'https://anestpetollari.vercel.app',
       Referer: 'https://anestpetollari.vercel.app/contact',
     },
-    body: JSON.stringify({
+    body: new URLSearchParams({
       name, email, message, _template: 'table',
       _subject: `[Portfolio] New inquiry from ${name}`,
     }),
@@ -23,7 +21,7 @@ export default queue.handleNodeCallback(async ({ name, email, message }) => {
 }, {
   visibilityTimeoutSeconds: 120,
   retry(error, { deliveryCount }) {
-    console.error('Forwarding failed', deliveryCount, error.name, error.message.startsWith('Email unconfirmed') ? error.message : 'Request failed');
+    console.error('Forwarding failed', deliveryCount, error.name);
     return { afterSeconds: Math.min(21600, 120 * 4 ** (deliveryCount - 1)) };
   },
 });
