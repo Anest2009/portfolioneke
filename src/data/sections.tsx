@@ -49,22 +49,6 @@ export const sections = [
             </div>
           );
         })}
-
-        <div className="relative">
-          <div className="absolute -left-[17px] top-2 w-[9px] h-[9px] rounded-full bg-amber-300 ring-4 ring-white dark:ring-gray-900" />
-          <motion.div className="py-1" whileHover={{ x: 4 }}>
-            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1">
-              <div>
-                <p className={`font-medium ${textStrong}`}>Don Bosco Vocational High School</p>
-                <p className={`text-sm ${textMuted} italic`}>Information Technology & Programming</p>
-              </div>
-              <p className={`text-xs ${textMuted}`}>2024 — 2028</p>
-            </div>
-            <p className={`text-sm ${textMuted} mt-2`}>
-              Academic average: 9.3/10 · Focused on software development, database design, and network administration.
-            </p>
-          </motion.div>
-        </div>
       </div>
     ),
   },
