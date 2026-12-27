@@ -5,6 +5,8 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import DesignWork from './pages/DesignWork';
+import Rove from './pages/Rove';
+import Valle from './pages/Valle';
 import Experience from './pages/Experience';
 import Contact from './pages/Contact';
 import ScrollToTop from './utils/ScrollToTop';
@@ -35,5 +37,11 @@ function Portfolio() {
   );
 }
 export default function App() {
-  return <ThemeProvider><Portfolio /></ThemeProvider>;
+  return (
+    <Routes>
+      <Route path="/design-work/rove" element={<Rove />} />
+      <Route path="/design-work/valle" element={<Valle />} />
+      <Route path="*" element={<ThemeProvider><Portfolio /></ThemeProvider>} />
+    </Routes>
+  );
 }

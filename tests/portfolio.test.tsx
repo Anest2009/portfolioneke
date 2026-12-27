@@ -12,6 +12,21 @@ function render(path: string) {
   return renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 }
 
+test('the travel concepts render as standalone pages', () => {
+  for (const path of ['/design-work/rove', '/design-work/valle']) {
+    const page = render(path);
+    assert.doesNotMatch(page, /class="portfolio"|Page not found/);
+    assert.match(page, /aria-label="Open menu"/);
+    for (const [, src] of page.matchAll(/src="([^"]+)"/g)) {
+      assert.ok(existsSync(`public${src}`), `Missing photo: ${src}`);
+    }
+  }
+  const rove = render('/design-work/rove');
+  assert.match(rove, /type="search"/);
+  assert.equal((rove.match(/class="rove-trip"/g) || []).length, 8);
+  assert.match(render('/design-work/valle'), /View itinerary/);
+});
+
 test('all portfolio routes render complete, accessible content with local assets', () => {
   const home = render('/');
   const projects = render('/projects');
@@ -28,13 +43,15 @@ test('all portfolio routes render complete, accessible content with local assets
   assert.match(designWork, /<h1>Design Work<\/h1>/);
   const designs = [...designWork.matchAll(/src="\/portfolio\/([^"]+)\.webp"/g)];
   assert.deepEqual(designs.map(match => match[1]), [
-    'marea', 'alto-rail', 'tsuru', 'bliss-therapy', 'solara', 'anna-b', 'architectural-portfolio', 'developer-portfolio', 'gala-of-hope', 'red-house',
+    'rove', 'valle', 'marea', 'alto-rail', 'tsuru', 'bliss-therapy', 'solara', 'anna-b', 'architectural-portfolio', 'developer-portfolio', 'gala-of-hope', 'red-house',
   ]);
+  assert.match(designWork, /href="https:\/\/dribbble\.com\/shots\/28015970-Rove-Trip-Hero-Design"[^>]*><img src="\/portfolio\/rove\.webp"/);
+  assert.match(designWork, /href="https:\/\/dribbble\.com\/shots\/28015971-Valle-Website-Design"[^>]*><img src="\/portfolio\/valle\.webp"/);
   assert.match(designWork, /href="https:\/\/blisstherapy\.ai\/ai-twin"[^>]*><img src="\/portfolio\/bliss-therapy\.webp"/);
   assert.match(designWork, /href="https:\/\/dribbble\.com\/shots\/27928380-Solara-Trip-Planner"[^>]*><img src="\/portfolio\/solara\.webp"/);
   const shots = [...designWork.matchAll(/href="https:\/\/dribbble\.com\/shots\/(\d+)-/g)];
-  assert.equal(shots.length, 9);
-  assert.deepEqual(shots.slice(0, 3).map(shot => shot[1]), ['28015950', '28015952', '28015955']);
+  assert.equal(shots.length, 11);
+  assert.deepEqual(shots.slice(0, 5).map(shot => shot[1]), ['28015970', '28015971', '28015950', '28015952', '28015955']);
   assert.equal((experience.match(/class="contribution"/g) || []).length, experiences.length);
   for (const item of experiences) assert.ok(experience.includes(item.company.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
   for (const item of certifications) assert.ok(experience.includes(item.issuer));

@@ -4,6 +4,18 @@ import { usePageTitle } from '../hooks/usePageTitle';
 
 const designs = [
   {
+    title: 'Rove',
+    alt: 'Travel search with a row of photographs from Mount Fuji to the Swiss Alps',
+    image: '/portfolio/rove.webp',
+    href: 'https://dribbble.com/shots/28015970-Rove-Trip-Hero-Design',
+  },
+  {
+    title: 'Valle',
+    alt: 'Alpine walking guide with a split view of the Italian Dolomites',
+    image: '/portfolio/valle.webp',
+    href: 'https://dribbble.com/shots/28015971-Valle-Website-Design',
+  },
+  {
     title: 'Marea',
     alt: 'Seaside hotel footer with a sailboat off the coast of Dhërmi',
     image: '/portfolio/marea.webp',
