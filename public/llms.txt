@@ -11,6 +11,7 @@
 - [SANAMY](https://www.sanamy.co/)
 - [Kohela](https://kohela.com): Freelance full-stack development.
 - [Projects](https://anestpetollari.vercel.app/projects)
+- [Design Work](https://anestpetollari.vercel.app/design-work)
 
 ## Contact
 

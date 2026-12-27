@@ -15,6 +15,7 @@ function render(path: string) {
 test('all portfolio routes render complete, accessible content with local assets', () => {
   const home = render('/');
   const projects = render('/projects');
+  const designWork = render('/design-work');
   const experience = render('/experience');
   const contact = render('/contact');
 
@@ -23,10 +24,14 @@ test('all portfolio routes render complete, accessible content with local assets
     const cards = [...page.matchAll(/class="reference-project project-([^"]+)"/g)];
     assert.deepEqual(cards.map(card => card[1]), projectOrder);
   }
-  assert.match(projects, /<h2>Free Time Design Work<\/h2>/);
-  assert.match(projects, /href="https:\/\/dribbble\.com\/shots\/27928380-Solara-Trip-Planner"[^>]*><img src="\/portfolio\/solara\.png" alt="Solara" class="w-full h-full object-cover object-top"\/>/);
-  assert.ok(projects.indexOf('alt="Solara"') < projects.indexOf('alt="Anna.B"'));
-  assert.match(projects, /alt="Anna\.B"/);
+  assert.doesNotMatch(projects, /free time design work|design-frame|dribbble\.com|solara\./i);
+  assert.match(designWork, /<h1>Design Work<\/h1>/);
+  const designs = [...designWork.matchAll(/src="\/portfolio\/([^"]+)\.webp"/g)];
+  assert.deepEqual(designs.map(match => match[1]), [
+    'marea', 'alto-rail', 'tsuru', 'solara', 'anna-b', 'architectural-portfolio', 'developer-portfolio', 'gala-of-hope', 'red-house',
+  ]);
+  assert.match(designWork, /href="https:\/\/dribbble\.com\/shots\/27928380-Solara-Trip-Planner"[^>]*><img src="\/portfolio\/solara\.webp"/);
+  assert.equal((designWork.match(/href="https:\/\/dribbble\.com\/shots\//g) || []).length, 6);
   assert.equal((experience.match(/class="contribution"/g) || []).length, experiences.length);
   for (const item of experiences) assert.ok(experience.includes(item.company.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
   for (const item of certifications) assert.ok(experience.includes(item.issuer));
@@ -37,19 +42,23 @@ test('all portfolio routes render complete, accessible content with local assets
   assert.equal((contact.match(/required=""/g) || []).length, 3);
   assert.match(render('/missing'), /Page not found/);
 
-  for (const html of [home, projects, experience, contact]) {
+  for (const html of [home, projects, designWork, experience, contact]) {
     assert.match(html, /id="main"/);
     assert.match(html, /Anest/);
     assert.doesNotMatch(html, /Samiran|Sam721166|samirande_|sam\.de\.721166|timmo\.co|Excalidraw|Guillermo|7506/);
     assert.match(html, /aria-label="Main navigation"/);
+    assert.match(html, /href="\/design-work"[^>]*>Design Work<\/a>/);
     assert.match(html, /Switch to dark mode/);
     assert.doesNotMatch(html, /href="\/(?:blogs|books|favourites)"/);
     for (const [, src] of html.matchAll(/src="([^"]+)"/g)) {
-      if (src.startsWith('/')) assert.ok(existsSync(`public${src}`), `Missing image: ${src}`);
-      else assert.ok(src.startsWith('https://cdn.dribbble.com/'));
+      assert.ok(src.startsWith('/') && existsSync(`public${src}`), `Missing local image: ${src}`);
     }
     for (const [, href] of html.matchAll(/href="(\/[^"#]*)"/g)) {
-      assert.ok(['/', '/projects', '/experience', '/contact'].includes(href) || href.startsWith('/reference/'), `Broken route: ${href}`);
+      if (href.startsWith('/reference/') || href.startsWith('/portfolio/')) {
+        assert.ok(existsSync(`public${href}`), `Missing asset: ${href}`);
+      } else {
+        assert.ok(['/', '/projects', '/design-work', '/experience', '/contact'].includes(href), `Broken route: ${href}`);
+      }
     }
   }
 

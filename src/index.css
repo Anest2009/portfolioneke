@@ -250,7 +250,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--foreground);outline
 .contribution-description ul{padding-left:18px;list-style:disc}.contribution-description li+li{margin-top:8px}
 .education-section h3,.skills-section h3{font-size:15px;margin:16px 0 8px}.education-section p{font-size:14px;color:var(--muted);margin:8px 0}
 .certificate-row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--border);padding:16px 0}.certificate-row h3{font-size:14px;line-height:22px}.certificate-row p,.certificate-row>span{font-size:12px;color:var(--muted)}.certificate-row>span{flex-shrink:0}
-.design-work{padding:0 24px 40px}.design-work h2{margin-bottom:24px}
+.design-frame{padding:10px;border:1px dashed var(--border)}
+.design-frame:hover{border-color:var(--subtle)}
+.design-frame img{width:100%;aspect-ratio:2192/1274;object-fit:cover;object-position:top;border-radius:8px;background:var(--panel)}
+.design-frame span{display:flex;align-items:center;justify-content:space-between;margin:10px 2px 0;font-size:14px;font-weight:500}
+.design-frame svg{color:var(--subtle)}
 @media(max-width:767px){.profile-copy h1{font-size:23px}.rotating-role{font-size:10px;letter-spacing:.3px}.profile-section{gap:12px}.certificate-row{flex-direction:column;gap:4px}.work-summary{padding-left:0}.stack-filters{display:flex;flex-wrap:wrap}.tech-section .section-heading{height:auto;min-height:50px;align-items:flex-start;flex-direction:column;padding-block:8px}.tech-list{min-height:0}.profile-copy{flex:1}.social-name{display:none}}
 
 :root:not(.dark) .home-page section:not(.profile-section)::before,

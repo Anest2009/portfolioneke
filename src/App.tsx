@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
+import DesignWork from './pages/DesignWork';
 import Experience from './pages/Experience';
 import Contact from './pages/Contact';
 import ScrollToTop from './utils/ScrollToTop';
@@ -18,6 +19,7 @@ function Portfolio() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/design-work" element={<DesignWork />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/about" element={<Navigate to="/experience" replace />} />

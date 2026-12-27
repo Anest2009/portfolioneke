@@ -3,7 +3,12 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
-const links = [{ to: '/', label: 'Home' }, { to: '/projects', label: 'Projects' }, { to: '/experience', label: 'Experience' }];
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/design-work', label: 'Design Work' },
+  { to: '/experience', label: 'Experience' },
+];
 
 export default function Navbar() {
   const { isDarkMode, toggleTheme } = useTheme();
