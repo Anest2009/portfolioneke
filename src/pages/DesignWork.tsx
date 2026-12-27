@@ -7,16 +7,19 @@ const designs = [
     title: 'Marea',
     alt: 'Seaside hotel footer with a sailboat off the coast of Dhërmi',
     image: '/portfolio/marea.webp',
+    dribbble: 'https://dribbble.com/shots/28015950-MAREA-BEACH-FOOTER-DESIGN',
   },
   {
     title: 'Alto Rail',
     alt: 'Railway footer with a red train crossing an Alpine viaduct',
     image: '/portfolio/alto-rail.webp',
+    dribbble: 'https://dribbble.com/shots/28015952-Alto-Rail-Footer-Redesign',
   },
   {
     title: 'Tsuru',
     alt: 'Stationery shop footer with cranes flying over a misty lake',
     image: '/portfolio/tsuru.webp',
+    dribbble: 'https://dribbble.com/shots/28015955-TSURU-Footer-Desgin',
   },
   {
     title: 'Solara',
@@ -63,7 +66,7 @@ export default function DesignWork() {
       <PageHeader title="Design Work" description="Illustrated footers and website concepts." />
       <div className="projects-grid full-projects">
         {designs.map(({ title, alt, image, dribbble }) => (
-          <a key={title} className="design-frame" href={dribbble ?? image} target="_blank" rel="noreferrer">
+          <a key={title} className="design-frame" href={dribbble} target="_blank" rel="noreferrer">
             <img src={image} alt={alt} loading="lazy" />
             <span>{title}<ArrowUpRight size={16} aria-hidden="true" /></span>
           </a>

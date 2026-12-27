@@ -31,7 +31,9 @@ test('all portfolio routes render complete, accessible content with local assets
     'marea', 'alto-rail', 'tsuru', 'solara', 'anna-b', 'architectural-portfolio', 'developer-portfolio', 'gala-of-hope', 'red-house',
   ]);
   assert.match(designWork, /href="https:\/\/dribbble\.com\/shots\/27928380-Solara-Trip-Planner"[^>]*><img src="\/portfolio\/solara\.webp"/);
-  assert.equal((designWork.match(/href="https:\/\/dribbble\.com\/shots\//g) || []).length, 6);
+  const shots = [...designWork.matchAll(/href="https:\/\/dribbble\.com\/shots\/(\d+)-/g)];
+  assert.equal(shots.length, designs.length);
+  assert.deepEqual(shots.slice(0, 3).map(shot => shot[1]), ['28015950', '28015952', '28015955']);
   assert.equal((experience.match(/class="contribution"/g) || []).length, experiences.length);
   for (const item of experiences) assert.ok(experience.includes(item.company.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
   for (const item of certifications) assert.ok(experience.includes(item.issuer));
