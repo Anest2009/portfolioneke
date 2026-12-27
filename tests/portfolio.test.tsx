@@ -28,11 +28,12 @@ test('all portfolio routes render complete, accessible content with local assets
   assert.match(designWork, /<h1>Design Work<\/h1>/);
   const designs = [...designWork.matchAll(/src="\/portfolio\/([^"]+)\.webp"/g)];
   assert.deepEqual(designs.map(match => match[1]), [
-    'marea', 'alto-rail', 'tsuru', 'solara', 'anna-b', 'architectural-portfolio', 'developer-portfolio', 'gala-of-hope', 'red-house',
+    'marea', 'alto-rail', 'tsuru', 'bliss-therapy', 'solara', 'anna-b', 'architectural-portfolio', 'developer-portfolio', 'gala-of-hope', 'red-house',
   ]);
+  assert.match(designWork, /href="https:\/\/blisstherapy\.ai\/ai-twin"[^>]*><img src="\/portfolio\/bliss-therapy\.webp"/);
   assert.match(designWork, /href="https:\/\/dribbble\.com\/shots\/27928380-Solara-Trip-Planner"[^>]*><img src="\/portfolio\/solara\.webp"/);
   const shots = [...designWork.matchAll(/href="https:\/\/dribbble\.com\/shots\/(\d+)-/g)];
-  assert.equal(shots.length, designs.length);
+  assert.equal(shots.length, 9);
   assert.deepEqual(shots.slice(0, 3).map(shot => shot[1]), ['28015950', '28015952', '28015955']);
   assert.equal((experience.match(/class="contribution"/g) || []).length, experiences.length);
   for (const item of experiences) assert.ok(experience.includes(item.company.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
