@@ -253,6 +253,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--foreground);outline
 .design-frame{padding:10px;border:1px dashed var(--border)}
 .design-frame:hover{border-color:var(--subtle)}
 .design-frame img{width:100%;aspect-ratio:2192/1274;object-fit:cover;object-position:top;border-radius:8px;background:var(--panel)}
+.design-frame img[src="/portfolio/forma.webp"]{object-fit:contain;object-position:center;background:#0b1020}
 .design-frame span{display:flex;align-items:center;justify-content:space-between;margin:10px 2px 0;font-size:14px;font-weight:500}
 .design-frame svg{color:var(--subtle)}
 @media(max-width:767px){.profile-copy h1{font-size:23px}.rotating-role{font-size:10px;letter-spacing:.3px}.profile-section{gap:12px}.certificate-row{flex-direction:column;gap:4px}.work-summary{padding-left:0}.stack-filters{display:flex;flex-wrap:wrap}.tech-section .section-heading{height:auto;min-height:50px;align-items:flex-start;flex-direction:column;padding-block:8px}.tech-list{min-height:0}.profile-copy{flex:1}.social-name{display:none}}

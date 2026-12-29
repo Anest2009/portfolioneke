@@ -4,6 +4,12 @@ import { usePageTitle } from '../hooks/usePageTitle';
 
 const designs = [
   {
+    title: 'Forma',
+    alt: 'Wearables dashboard showing heart rate, recovery, activity, and sleep on a dark blue background',
+    image: '/portfolio/forma.webp',
+    href: 'https://dribbble.com/shots/28021619-Forma-Wearables-Dashboard',
+  },
+  {
     title: 'Rove',
     alt: 'Travel search with a row of photographs from Mount Fuji to the Swiss Alps',
     image: '/portfolio/rove.webp',
@@ -81,7 +87,7 @@ export default function DesignWork() {
   usePageTitle('Design Work');
   return (
     <div className="inner-page">
-      <PageHeader title="Design Work" description="Illustrated footers and website concepts." />
+      <PageHeader title="Design Work" description="Dashboards, illustrated footers, and website concepts." />
       <div className="projects-grid full-projects">
         {designs.map(({ title, alt, image, href }) => (
           <a key={title} className="design-frame" href={href} target="_blank" rel="noreferrer">
