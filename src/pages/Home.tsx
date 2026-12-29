@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Mail, CalendarDays } from 'lucide-react';
 import { Github, Linkedin } from '../components/SocialIcons';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -11,11 +10,12 @@ import { referenceProjects } from '../data/reference';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 const roles = ['Product Engineer', 'Product & Partnerships', 'Technical Lead', 'Builder'];
+const bookingUrl = 'https://calendar.app.google/kMgMeeiYA9ZdVd4f9';
 const socials = [
   { name: 'GitHub', url: 'https://github.com/Anest2009', icon: Github },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/anest-petollari-31158b338/', icon: Linkedin },
   { name: 'Mail', url: 'mailto:anestpetollari44@gmail.com', icon: Mail },
-  { name: 'Book a call', url: 'https://calendar.app.google/kMgMeeiYA9ZdVd4f9', icon: CalendarDays },
+  { name: 'Book a call', url: bookingUrl, icon: CalendarDays },
 ];
 
 export default function Home() {
@@ -41,7 +41,7 @@ export default function Home() {
       <TechStack />
       <GitHubActivity />
       <Highlights />
-      <section className="talk-section"><div className="section-heading"><h2>Scrolled Too Far</h2></div><div className="talk-content"><p>If you've read this far, you might be interested in what I do.</p><Link className="pill-button" to="/contact">Let’s Talk <ArrowRight size={18} /></Link></div></section>
+      <section className="talk-section"><div className="section-heading"><h2>Scrolled Too Far</h2></div><div className="talk-content"><p>If you've read this far, you might be interested in what I do.</p><a className="pill-button" href={bookingUrl} target="_blank" rel="noopener noreferrer">Let’s Talk <ArrowRight size={18} /></a></div></section>
     </div>
   );
 }
