@@ -94,7 +94,11 @@ test('all portfolio routes render complete, accessible content with local assets
   assert.ok(readFileSync('src/pages/Contact.tsx', 'utf8').includes('mailto:anestpetollari44@gmail.com'));
   assert.match(home, /calendar.app.google/);
   const bookingUrl = 'https://calendar.app.google/kMgMeeiYA9ZdVd4f9';
-  assert.ok(home.includes(`class="pill-button" href="${bookingUrl}" target="_blank"`));
+  for (const page of [home, projects, designWork, experience]) {
+    assert.equal((page.match(/class="talk-section"/g) || []).length, 1);
+    assert.match(page, /Scrolled Too Far/);
+    assert.ok(page.includes(`class="pill-button" href="${bookingUrl}" target="_blank"`));
+  }
   assert.ok(home.includes(`href="${bookingUrl}" target="_blank" rel="noreferrer" aria-label="Book a call"`));
   assert.doesNotMatch(home, /href="\/contact"/);
   assert.equal(new Set(activity.map(day => day.date)).size, activity.length);

@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Mail, CalendarDays } from 'lucide-react';
+import { ArrowUpRight, Mail, CalendarDays } from 'lucide-react';
 import { Github, Linkedin } from '../components/SocialIcons';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import ReferenceProjectCard from '../components/ReferenceProjectCard';
 import TechStack from '../components/TechStack';
 import GitHubActivity from '../components/GitHubActivity';
 import Highlights from '../components/Highlights';
+import TalkSection, { bookingUrl } from '../components/TalkSection';
 import { referenceProjects } from '../data/reference';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 const roles = ['Product Engineer', 'Product & Partnerships', 'Technical Lead', 'Builder'];
-const bookingUrl = 'https://calendar.app.google/kMgMeeiYA9ZdVd4f9';
 const socials = [
   { name: 'GitHub', url: 'https://github.com/Anest2009', icon: Github },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/anest-petollari-31158b338/', icon: Linkedin },
@@ -41,7 +41,7 @@ export default function Home() {
       <TechStack />
       <GitHubActivity />
       <Highlights />
-      <section className="talk-section"><div className="section-heading"><h2>Scrolled Too Far</h2></div><div className="talk-content"><p>If you've read this far, you might be interested in what I do.</p><a className="pill-button" href={bookingUrl} target="_blank" rel="noopener noreferrer">Let’s Talk <ArrowRight size={18} /></a></div></section>
+      <TalkSection />
     </div>
   );
 }
